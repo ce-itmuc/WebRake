@@ -47,6 +47,8 @@ On Windows, start the built application with:
 
 WebRake uses the last part of the document URL as the file name and the preceding part as a subdirectory of the configured target directory. For example, `https://example.com/catalog/item.xml` is saved as `catalog/item.xml`. If metadata was collected, it is written alongside the document with `.metadata` appended to the file name. URLs that map to the same output path overwrite each other; URL parts containing invalid file-name characters may prevent a document from being saved. Logging is configured in `App.config`.
 
+At startup, WebRake logs the crawl configuration parameters at INFO level. These can contain sensitive values, for example in URLs or queries; protect the resulting logs accordingly.
+
 ## License
 
 This project is licensed under the **Apache License 2.0**. See [LICENSE](LICENSE) for the full license text.
