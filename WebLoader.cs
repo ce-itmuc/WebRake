@@ -1,4 +1,7 @@
-﻿namespace WebRake;
+﻿using System.IO;
+using HtmlAgilityPack;
+
+namespace WebRake;
 
 using log4net;
 using System;
@@ -18,11 +21,17 @@ internal class WebLoader
 
         try
         {
-            xmlDocument.LoadXml(pageContent);
+            var htmlDocument = new HtmlDocument { OptionOutputAsXml = true };
+            htmlDocument.LoadHtml(pageContent);
+            
+            using var output = new StringWriter();
+            htmlDocument.Save(output);
+            
+            xmlDocument.LoadXml(output.ToString());
         }
         catch (Exception ex)
         {
-            Log.Error($"Document is not XHTML/XML: {ex}");
+            Log.Error($"Document is not valid XHTML: {ex}");
             throw;
         }
 
